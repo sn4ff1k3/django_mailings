@@ -1,0 +1,65 @@
+[tool.poetry]
+name = "django-mailings"
+version = "0.1.0"
+description = "Django management command for importing mailings from XLSX"
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.12"
+Django = ">=5.0,<6.0"
+openpyxl = ">=3.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.0"
+pytest-django = ">=4.8"
+factory-boy = ">=3.3"
+mypy = ">=1.8"
+django-stubs = {version = ">=5.0", extras = ["compatible-mypy"]}
+ruff = ">=0.4"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.mypy]
+strict = true
+plugins = ["mypy_django_plugin.main"]
+
+[[tool.mypy.overrides]]
+module = "openpyxl.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "factory.*"
+ignore_missing_imports = true
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+disable_error_code = ["no-untyped-call", "attr-defined", "type-arg"]
+
+[[tool.mypy.overrides]]
+module = "apps.mailings.tests.*"
+disable_error_code = ["no-untyped-call", "attr-defined", "arg-type"]
+
+[tool.django-stubs]
+django_settings_module = "config.settings.development"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.development"
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
